@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chinar Kurve | Cloud & DevOps Engineer</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --bg: #0b0f19;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(255,255,255,0.08);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --gradient: linear-gradient(135deg,#3b82f6,#06b6d4);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: rgba(59,130,246,0.15);
+      filter: blur(120px);
+      top: -200px;
+      left: -200px;
+      z-index: -1;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: rgba(6,182,212,0.12);
+      filter: blur(120px);
+      bottom: -200px;
+      right: -200px;
+      z-index: -1;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    nav {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(12px);
+      background: rgba(11,15,25,0.7);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: white;
+    }
+
+    section {
+      padding: 110px 0;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-text h1 span {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 26px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      color: white;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.08);
+    }
+
+    .terminal {
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    }
+
+    .terminal-header {
+      display: flex;
+      gap: 8px;
+      padding: 15px;
+      background: #1f2937;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .red { background: #ef4444; }
+    .yellow { background: #f59e0b; }
+    .green { background: #10b981; }
+
+    .terminal-body {
+      padding: 25px;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 2;
+      color: #67e8f9;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 25px;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      transition: 0.4s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(59,130,246,0.4);
+    }
+
+    .card h3 {
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(59,130,246,0.12);
+      color: #93c5fd;
+      font-size: 0.9rem;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+    }
+
+    .project-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top right,
+        rgba(59,130,246,0.15),
+        transparent
+      );
+    }
+
+    .project-card h3 {
+      margin-bottom: 15px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      background: rgba(255,255,255,0.06);
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: #cbd5e1;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: var(--muted);
+      margin: 20px 0;
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media(max-width: 900px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="container nav-content">
+      <div class="logo">Chinar Kurve</div>
+
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-content">
+
+      <div class="hero-text">
+        <h1>
+          Cloud & <span>DevOps</span><br />
+          Engineer
+        </h1>
+
+        <p>
+          Building scalable AWS infrastructure, automating deployments,
+          and creating production-grade cloud solutions using Terraform,
+          Kubernetes, Docker, Jenkins & GitLab CI/CD.
+        </p>
+
+        <div class="buttons">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+
+          <a href="resume.pdf" class="btn btn-secondary" download>
+            Download Resume
+          </a>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="terminal-header">
+          <div class="dot red"></div>
+          <div class="dot yellow"></div>
+          <div class="dot green"></div>
+        </div>
+
+        <div class="terminal-body">
+          <div>$ terraform apply</div>
+          <div>$ docker build .</div>
+          <div>$ kubectl get pods</div>
+          <div>$ git push origin main</div>
+          <div>$ aws ec2 describe-instances</div>
+          <div>$ argocd app sync insurance-app</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>Passionate about scalable cloud engineering & automation</p>
+      </div>
+
+      <div class="card">
+        <p style="line-height: 2; color: var(--muted);">
+          I’m a Cloud & DevOps Engineer with hands-on experience designing AWS
+          infrastructure, automating deployments, and optimizing cloud environments
+          using Terraform, Docker, Kubernetes, Jenkins, GitLab CI/CD, and ArgoCD.
+
+          I enjoy solving infrastructure challenges, improving deployment reliability,
+          and building scalable cloud-native systems.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Skills</h2>
+        <p>Technologies & tools I work with</p>
+      </div>
+
+      <div class="grid skills-grid">
+
+        <div class="card">
+          <h3>Cloud</h3>
+
+          <div class="skills-list">
+            <div class="skill">AWS</div>
+            <div class="skill">EC2</div>
+            <div class="skill">S3</div>
+            <div class="skill">IAM</div>
+            <div class="skill">VPC</div>
+            <div class="skill">RDS</div>
+            <div class="skill">CloudWatch</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>DevOps</h3>
+
+          <div class="skills-list">
+            <div class="skill">Docker</div>
+            <div class="skill">Kubernetes</div>
+            <div class="skill">Jenkins</div>
+            <div class="skill">GitLab CI/CD</div>
+            <div class="skill">ArgoCD</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Infrastructure as Code</h3>
+
+          <div class="skills-list">
+            <div class="skill">Terraform</div>
+            <div class="skill">Bash</div>
+            <div class="skill">YAML</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Programming</h3>
+
+          <div class="skills-list">
+            <div class="skill">Python</div>
+            <div class="skill">SQL</div>
+            <div class="skill">Linux</div>
+            <div class="skill">Git</div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+
+      <div class="section-title">
+        <h2>Projects</h2>
+        <p>Cloud infrastructure & DevOps implementations</p>
+      </div>
+
+      <div class="grid projects-grid">
+
+        <div class="card project-card">
+          <h3>Insurance Application Infrastructure</h3>
+
+          <p>
+            Designed and deployed scalable AWS infrastructure using Terraform,
+            Docker, Kubernetes, Jenkins, and GitLab CI/CD with production-grade
+            deployment workflows.
+          </p>
+
+          <div class="tags">
+            <div class="tag">AWS</div>
+            <div class="tag">Terraform</div>
+            <div class="tag">Kubernetes</div>
+            <div class="tag">Docker</div>
+            <div class="tag">CI/CD</div>
+          </div>
+
+          <a href="https://github.com/chinarr" class="btn btn-secondary">
+            View Project
+          </a>
+        </div>
+
+        <div class="card project-card">
+          <h3>Cloud Cost Optimization Initiative</h3>
+
+          <p>
+            Conducted AWS cost analysis using CloudWatch, Cost Explorer,
+            and Trusted Advisor resulting in 25% cloud cost reduction
+            through rightsizing and autoscaling strategies.
+          </p>
+
+          <div class="tags">
+            <div class="tag">CloudWatch</div>
+            <div class="tag">AWS</div>
+            <div class="tag">Cost Explorer</div>
+            <div class="tag">Optimization</div>
+          </div>
+
+          <a href="https://github.com/chinarr" class="btn btn-secondary">
+            View Project
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container contact">
+
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Open to Cloud & DevOps opportunities</p>
+      </div>
+
+      <div class="card">
+
+        <h3 style="margin-bottom: 20px;">
+          Let’s Build Something Scalable
+        </h3>
+
+        <p>
+          Interested in cloud infrastructure, DevOps automation,
+          or collaboration opportunities? Let’s connect.
+        </p>
+
+        <div class="buttons" style="justify-content:center; margin-top:25px;">
+
+          <a href="mailto:chinarkurvee@gmail.com" class="btn btn-primary">
+            Email Me
+          </a>
+
+          <a href="https://linkedin.com/in/chinarkurve" class="btn btn-secondary">
+            LinkedIn
+          </a>
+
+          <a href="https://github.com/chinarr" class="btn btn-secondary">
+            GitHub
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 Chinar Kurve • Cloud & DevOps Engineer
+  </footer>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>
